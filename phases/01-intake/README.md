@@ -4,90 +4,62 @@
 
 **Problem:** Client information is collected inconsistently. Every engagement gathers different data in different formats, so downstream processes can't rely on specific inputs being present or structured.
 
-**Solution:** A JSON schema that defines exactly what the pipeline needs, an interactive CLI to collect it, and a validator to check for errors and conflicts.
+**Solution:** A 6-step web form clients can fill out themselves (or a designer fills out with them). Output is a downloadable `intake.json` file that feeds the rest of the pipeline.
+
+## How to Run the Form
+
+```bash
+# From the phases/01-intake/form/ directory
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000/intake` — walks through 6 steps:
+
+1. **Business Identity** — Name, type, industry, description, audience, differentiators, location
+2. **Brand Personality** — Tone cards, visual style cards, color approach, hex picker
+3. **Content** — Headline, about text, services, testimonials, social proof stats
+4. **Site Requirements** — Pages, CTAs, conversion goals, features
+5. **Existing Assets** — Logo, brand guidelines, current website, photography
+6. **Pain Points** — Current problems, must change, must keep, notes
+
+**Draft saving:** Every change is auto-saved to localStorage — close the tab and resume anytime.
+
+**Completion:** After Step 6, a Brand Brief screen shows a summary of the brand direction. Download `intake.json` from there.
+
+## Using the Form with a Client
+
+**Self-serve (share a link):** Deploy to GitHub Pages and send the URL. Client fills it out on their own.
+
+**Guided (designer + client together):** Run `npm run dev` locally and fill it out together on screen.
+
+## Validate a Downloaded Intake
+
+```bash
+# From the phases/01-intake/ directory
+python validate_intake.py <downloaded_intake.json>
+```
+
+Exit code 0 = valid. Exit code 1 = blocking errors.
 
 ## Files
 
 ```
 01-intake/
+├── form/                          ← Next.js web form (the main tool)
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── intake/page.tsx    ← Multi-step form (steps 1–6)
+│   │   │   └── intake/complete/  ← Brand Brief + JSON download
+│   │   ├── components/intake/    ← Step components + StepIndicator
+│   │   └── lib/                  ← types.ts, validate.ts, storage.ts
+│   └── package.json
 ├── schema/
-│   └── intake.schema.json    # The data contract — defines every field, type, and constraint
+│   └── intake.schema.json         ← JSON Schema — the data contract
 ├── sample/
-│   └── riverside_hvac_intake.json   # Complete sample intake for a fictional HVAC business
-├── run_intake.py             # Interactive CLI — guides through all questions and saves intake.json
-├── validate_intake.py        # Validates a completed intake against the schema
-├── requirements.txt          # Python dependencies
+│   └── riverside_hvac_intake.json ← Complete sample for testing
+├── validate_intake.py             ← CLI validator (used by Phase 6 orchestrator)
 └── README.md
-```
-
-## Setup
-
-```bash
-# From the phases/01-intake/ directory
-pip install -r requirements.txt
-```
-
-## How to Run an Intake
-
-Open a terminal (not Git Bash — use Command Prompt or PowerShell for best results with interactive prompts).
-
-```bash
-cd phases/01-intake
-python run_intake.py
-```
-
-This walks through 6 sections (~30–60 minutes with a client):
-1. Business Identity
-2. Brand Personality
-3. Content
-4. Site Requirements
-5. Existing Assets
-6. Pain Points
-
-Saves output to `<client_name>_intake.json` in the current directory.
-
-**Custom output path:**
-```bash
-python run_intake.py --output path/to/output.json
-```
-
-## How to Validate an Existing Intake
-
-```bash
-python validate_intake.py <intake.json>
-```
-
-The validator checks:
-- All required fields are present and the right type
-- Constrained fields contain only valid values
-- No logical conflicts (e.g. color_approach references a logo that doesn't exist)
-- Content gaps (e.g. portfolio page requested but no photography)
-
-Exit code 0 = valid. Exit code 1 = blocking errors.
-
-## Try It with the Sample
-
-```bash
-python validate_intake.py sample/riverside_hvac_intake.json
-```
-
-This should pass with no errors.
-
-## Output
-
-The intake produces a single JSON file conforming to `schema/intake.schema.json`.
-
-Example output structure:
-```json
-{
-  "meta": { "intake_date": "2026-02-18", "intake_version": "1.0" },
-  "business": { "name": "...", "type": "service", ... },
-  "brand": { "tone": ["professional", "friendly"], "color_approach": "derive_from_logo", ... },
-  "content": { "headline": "...", "services": [...], "testimonials": [...] },
-  "site": { "pages": ["home", "services", "contact"], "primary_cta": {...} },
-  "assets": { "has_logo": true, "logo_files": ["..."], ... },
-  "pain_points": { "current_problems": ["not_mobile_friendly"], ... }
-}
 ```
 
 ## Consumed By
@@ -95,10 +67,3 @@ Example output structure:
 - **Phase 2** (Asset Color Extraction): reads `assets.has_logo`, `assets.logo_files`, `assets.has_current_website`, `assets.current_website_url`, and `brand.color_approach`
 - **Phase 3** (Token Generation): reads `brand.tone`, `brand.visual_style`, and color candidates from Phase 2
 - **Phase 4** (Section Assembly): reads `content.*` and `site.*` to populate all page sections
-
-## Validation Criteria (from debrief)
-
-- [x] Intake schema is defined and documented
-- [x] A sample completed intake exists for a hypothetical business
-- [x] No ambiguous fields that would force the AI to guess during later phases
-- [x] Schema can be validated programmatically (required fields, constrained values, conflict detection)
