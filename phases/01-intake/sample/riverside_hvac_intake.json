@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "intake_date": "2026-02-18",
+    "intake_version": "1.0",
+    "client_id": "riverside_hvac"
+  },
+  "business": {
+    "name": "Riverside HVAC",
+    "tagline": "Comfort you can count on.",
+    "type": "service",
+    "industry": "HVAC",
+    "description": "Riverside HVAC installs, repairs, and maintains heating and cooling systems for homeowners and small businesses in the greater Sacramento area. Founded in 2003, they are a family-owned company known for transparent pricing and same-day service.",
+    "target_audience": [
+      "Homeowners aged 35–65 in Sacramento and surrounding suburbs",
+      "Small business owners needing commercial HVAC maintenance contracts"
+    ],
+    "differentiators": [
+      "Same-day service guarantee — if we can't fix it same day, the diagnostic is free",
+      "Upfront flat-rate pricing before any work begins",
+      "Family-owned for 20+ years with technicians who've been with us 10+ years",
+      "5-year labor warranty on all installations"
+    ],
+    "location": {
+      "city": "Sacramento",
+      "state": "CA",
+      "service_area": "regional"
+    }
+  },
+  "brand": {
+    "tone": ["professional", "approachable", "authoritative"],
+    "visual_style": ["clean_minimal", "warm_organic"],
+    "color_approach": "derive_from_logo",
+    "avoid_styles": ["dark_mode", "heavy_animations", "script_fonts", "busy_patterns"],
+    "reference_sites_liked": [
+      {
+        "url": "https://www.onehourheatandair.com",
+        "reason": "Clean layout, easy to find phone number, trust signals are prominent"
+      }
+    ],
+    "reference_sites_disliked": [
+      {
+        "url": "https://www.example-old-hvac.com",
+        "reason": "Looks like it was built in 2005, impossible to navigate on mobile"
+      }
+    ]
+  },
+  "content": {
+    "headline": "Sacramento's Most Trusted HVAC Service",
+    "subheadline": "Same-day repairs, flat-rate pricing, and a 5-year warranty — from a family that's kept Sacramento comfortable for over 20 years.",
+    "about_text": "Riverside HVAC was founded in 2003 by Mike and Linda Carver after Mike spent 15 years as a technician for a large regional chain. They started Riverside because they believed homeowners deserved honest pricing and a technician who explained the problem in plain English before charging a dime.\n\nToday, Riverside has a team of 12 certified technicians and serves over 3,000 households and businesses across Sacramento County. Every technician has been background-checked and carries NATE certification. We're proud that 60% of our new customers come from referrals — we think that says more than any ad could.",
+    "services": [
+      {
+        "name": "AC Repair",
+        "description": "Fast diagnosis and repair for all makes and models of central air conditioning. We carry common parts on every truck for same-day fixes.",
+        "price": "From $89 diagnostic + flat-rate repair"
+      },
+      {
+        "name": "Heating Repair",
+        "description": "Furnace and heat pump repair for gas, electric, and heat pump systems. Emergency service available 7 days a week.",
+        "price": "From $89 diagnostic + flat-rate repair"
+      },
+      {
+        "name": "AC & Heating Installation",
+        "description": "Full system replacements and new installations. We carry Carrier, Lennox, and Trane systems with manufacturer and labor warranties.",
+        "price": "Free in-home estimate"
+      },
+      {
+        "name": "Preventive Maintenance Plans",
+        "description": "Annual tune-up plans for homes and commercial properties. Two visits per year, priority scheduling, and 10% off all repairs.",
+        "price": "$149/year residential, $249/year commercial"
+      },
+      {
+        "name": "Indoor Air Quality",
+        "description": "Air purifiers, UV light systems, whole-house humidifiers, and duct cleaning to improve the air you breathe.",
+        "price": "Starting at $299"
+      }
+    ],
+    "testimonials": [
+      {
+        "text": "Our AC broke on the hottest day of the year. Riverside had someone out within 3 hours and fixed it same day. The technician explained exactly what was wrong and showed me the broken part. Flat-rate pricing — no surprise invoice. I'll never use anyone else.",
+        "author_name": "Sandra K.",
+        "author_company": null,
+        "author_title": null
+      },
+      {
+        "text": "We've used Riverside for our restaurant's HVAC for 6 years. They're on a maintenance contract with us and have never missed a scheduled visit. When we had an emergency during a dinner service, they were there in under 2 hours. These guys are the real deal.",
+        "author_name": "Carlos M.",
+        "author_company": "Rosario's Kitchen",
+        "author_title": "Owner"
+      },
+      {
+        "text": "Got three quotes for a full system replacement. Riverside was competitive on price and the only company that actually explained WHY they were recommending the system they did. Installation was clean, crew was respectful of our home. Couldn't be happier.",
+        "author_name": "Tom & Janet R.",
+        "author_company": null,
+        "author_title": null
+      }
+    ],
+    "social_proof": {
+      "years_in_business": 22,
+      "clients_served": 3000,
+      "stat_1": {
+        "value": "5-Year",
+        "label": "Labor Warranty"
+      },
+      "stat_2": {
+        "value": "98%",
+        "label": "Same-Day Fix Rate"
+      }
+    }
+  },
+  "site": {
+    "pages": ["home", "services", "about", "contact"],
+    "primary_cta": {
+      "text": "Request Service Today",
+      "action": "contact_form"
+    },
+    "secondary_cta": {
+      "text": "Call (916) 555-0182",
+      "action": "phone_call"
+    },
+    "conversion_goals": ["phone_call", "form_submission", "quote_request"],
+    "features": ["contact_form", "testimonials_section", "map_embed"]
+  },
+  "assets": {
+    "has_logo": true,
+    "logo_files": ["assets/riverside_hvac_logo.svg"],
+    "logo_formats": ["svg", "png_transparent"],
+    "has_brand_guidelines": false,
+    "brand_guidelines_file": null,
+    "has_current_website": true,
+    "current_website_url": "https://www.riversidehvac-example.com",
+    "has_photography": true,
+    "photography_files": ["assets/photos/"],
+    "has_video": false,
+    "video_files": []
+  },
+  "pain_points": {
+    "current_problems": [
+      "looks_outdated",
+      "not_mobile_friendly",
+      "not_converting"
+    ],
+    "must_change": "The site must work on mobile — over 70% of our calls come from people who found us on their phones. The current site is basically unusable on mobile. Also, the phone number needs to be the first thing people see.",
+    "must_keep": "Our logo. The blue and orange color scheme has been consistent for years and customers recognize it.",
+    "additional_notes": "Mike (the owner) is active on Facebook and posts regularly. We'd like the site to feel consistent with that friendly, family-business voice — not stiff or corporate. He's also mentioned wanting to show before/after photos from installation jobs."
+  }
+}
